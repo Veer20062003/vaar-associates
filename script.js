@@ -1,17 +1,18 @@
 const fleet=[
- {name:"Mini Truck",type:"small",capacity:"Up to 1 tonne",size:"8 FT",visual:"mini-truck"},
- {name:"Light Commercial",type:"small",capacity:"Up to 2 tonnes",size:"10 FT",visual:"light-commercial"},
- {name:"14 FT Truck",type:"medium",capacity:"Up to 4 tonnes",size:"14 FT",visual:"fourteen-ft-truck"},
- {name:"19 FT Truck",type:"medium",capacity:"Up to 7 tonnes",size:"19 FT",visual:"nineteen-ft-truck"},
- {name:"Container Truck",type:"heavy",capacity:"Up to 12 tonnes",size:"20 FT+",visual:"container-truck"},
- {name:"Trailer",type:"heavy",capacity:"Heavy loads",size:"32 FT+",visual:"trailer"}
+ {name:"Mini Truck",type:"small",capacity:"Up to 1 tonne",size:"8 FT",image:"assets/fleet/mini-truck.jpg",credit:"Oleg Yunakov",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",source:"https://commons.wikimedia.org/wiki/File:2017_Mahindra_Jeeto_mini_truck_-_02.jpg"},
+ {name:"Light Commercial",type:"small",capacity:"Up to 2 tonnes",size:"10 FT",image:"assets/fleet/light-commercial.jpg",credit:"Andrew Bone",license:"CC BY 2.0",licenseUrl:"https://creativecommons.org/licenses/by/2.0/",source:"https://commons.wikimedia.org/wiki/File:Bajaj_mini-truck_(Piaggio)_(17159704565).jpg"},
+ {name:"14 FT Truck",type:"medium",capacity:"Up to 4 tonnes",size:"14 FT",image:"assets/fleet/14ft-truck.jpg",credit:"formulanone",license:"CC BY-SA 2.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0/",source:"https://commons.wikimedia.org/wiki/File:QEW_Toronto_-_KMM71_-_Tennessee_Freight_Truck_(40484168960).jpg"},
+ {name:"19 FT Truck",type:"medium",capacity:"Up to 7 tonnes",size:"19 FT",image:"assets/fleet/19ft-truck.jpg",credit:"Therupeshbharti",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",source:"https://commons.wikimedia.org/wiki/File:2_Vehicle_Bharti_Logistics.jpg"},
+ {name:"Container Truck",type:"heavy",capacity:"Up to 12 tonnes",size:"20 FT+",image:"assets/fleet/container-truck.jpg",credit:"David Valenzuela",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",source:"https://commons.wikimedia.org/wiki/File:Cargo_Container_Hauling_Truck.jpg"},
+ {name:"Trailer",type:"heavy",capacity:"Heavy loads",size:"32 FT+",image:"assets/fleet/trailer.jpg",credit:"VynedJ",license:"CC BY 4.0",licenseUrl:"https://creativecommons.org/licenses/by/4.0/",source:"https://commons.wikimedia.org/wiki/File:MSC_container_truck_in_Montreal_20260629.jpg"}
 ];
 let shipmentData=null;
 function renderFleet(filter="all"){
  const items=filter==="all"?fleet:fleet.filter(v=>v.type===filter);
  document.getElementById("fleetGrid").innerHTML=items.map(v=>`
- <article class="fleet-card"><div class="fleet-image"><span class="fleet-vehicle-label">${v.size}</span><svg class="vehicle-illustration" viewBox="0 0 640 320" role="img" aria-label="${v.name}"><use href="assets/fleet-vehicles.svg#${v.visual}"></use></svg></div>
- <div class="fleet-info"><div><h3>${v.name}</h3><p>${v.capacity} · ${v.size}</p></div><a href="#quote" data-vehicle="${v.name}">Enquire →</a></div></article>`).join("");
+ <article class="fleet-card"><div class="fleet-image"><span class="fleet-vehicle-label">${v.size}</span><img src="${v.image}" alt="${v.name}" loading="lazy" /></div>
+ <div class="fleet-info"><div><h3>${v.name}</h3><p>${v.capacity} · ${v.size}</p></div><a href="#quote" data-vehicle="${v.name}">Enquire →</a>
+ <small class="fleet-credit">Photo: <a href="${v.source}" target="_blank" rel="noopener noreferrer">${v.credit}</a> · <a href="${v.licenseUrl}" target="_blank" rel="noopener noreferrer">${v.license}</a></small></div></article>`).join("");
 }
 function showToast(message){
  const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
