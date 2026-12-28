@@ -1,16 +1,16 @@
 const fleet=[
- {name:"Mini Truck",type:"small",capacity:"Up to 1 tonne",size:"8 FT"},
- {name:"Light Commercial",type:"small",capacity:"Up to 2 tonnes",size:"10 FT"},
- {name:"14 FT Truck",type:"medium",capacity:"Up to 4 tonnes",size:"14 FT"},
- {name:"19 FT Truck",type:"medium",capacity:"Up to 7 tonnes",size:"19 FT"},
- {name:"Container Truck",type:"heavy",capacity:"Up to 12 tonnes",size:"20 FT+"},
- {name:"Trailer",type:"heavy",capacity:"Heavy loads",size:"32 FT+"}
+ {name:"Mini Truck",type:"small",capacity:"Up to 1 tonne",size:"8 FT",visual:"mini-truck"},
+ {name:"Light Commercial",type:"small",capacity:"Up to 2 tonnes",size:"10 FT",visual:"light-commercial"},
+ {name:"14 FT Truck",type:"medium",capacity:"Up to 4 tonnes",size:"14 FT",visual:"fourteen-ft-truck"},
+ {name:"19 FT Truck",type:"medium",capacity:"Up to 7 tonnes",size:"19 FT",visual:"nineteen-ft-truck"},
+ {name:"Container Truck",type:"heavy",capacity:"Up to 12 tonnes",size:"20 FT+",visual:"container-truck"},
+ {name:"Trailer",type:"heavy",capacity:"Heavy loads",size:"32 FT+",visual:"trailer"}
 ];
 let shipmentData=null;
 function renderFleet(filter="all"){
  const items=filter==="all"?fleet:fleet.filter(v=>v.type===filter);
  document.getElementById("fleetGrid").innerHTML=items.map(v=>`
- <article class="fleet-card"><div class="fleet-image"><div class="truck-illustration"></div></div>
+ <article class="fleet-card"><div class="fleet-image"><span class="fleet-vehicle-label">${v.size}</span><svg class="vehicle-illustration" viewBox="0 0 640 320" role="img" aria-label="${v.name}"><use href="assets/fleet-vehicles.svg#${v.visual}"></use></svg></div>
  <div class="fleet-info"><div><h3>${v.name}</h3><p>${v.capacity} · ${v.size}</p></div><a href="#quote" data-vehicle="${v.name}">Enquire →</a></div></article>`).join("");
 }
 function showToast(message){
