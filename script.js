@@ -45,9 +45,25 @@ document.getElementById("closeQuote").addEventListener("click",()=>document.getE
 document.getElementById("leadForm").addEventListener("submit",e=>{
  e.preventDefault();const customer=Object.fromEntries(new FormData(e.target).entries());
  const requests=JSON.parse(localStorage.getItem("vaar-quote-requests")||"[]");
- requests.unshift({id:`VA${Date.now().toString().slice(-8)}`,date:new Date().toISOString(),customer,shipment:shipmentData,status:"New"});
+ const request={id:`VA${Date.now().toString().slice(-8)}`,date:new Date().toISOString(),customer,shipment:shipmentData,status:"New"};
+ requests.unshift(request);
  localStorage.setItem("vaar-quote-requests",JSON.stringify(requests));e.target.reset();
- document.getElementById("quoteModal").close();showToast("Quote request sent successfully");
+ const message=[
+  "New transport quote enquiry — Vaar Associates",
+  `Reference: ${request.id}`,
+  `Name: ${customer.name}`,
+  `Phone: ${customer.phone}`,
+  `Pickup: ${shipmentData.pickup}`,
+  `Destination: ${shipmentData.destination}`,
+  `Vehicle: ${shipmentData.vehicle}`,
+  `Load: ${Number(shipmentData.weight).toLocaleString("en-IN")} kg`,
+  estimatePrice(shipmentData.vehicle,shipmentData.weight)
+ ].join("\n");
+ document.getElementById("quoteModal").close();
+ const whatsappUrl=`https://wa.me/916202467233?text=${encodeURIComponent(message)}`;
+ const whatsappTab=window.open(whatsappUrl,"_blank");
+ if(whatsappTab){whatsappTab.opener=null;showToast("WhatsApp opened—review and tap Send");}
+ else window.location.assign(whatsappUrl);
 });
 document.getElementById("fleetTabs").addEventListener("click",e=>{
  const button=e.target.closest("[data-fleet]");if(!button)return;
