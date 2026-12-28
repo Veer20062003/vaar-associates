@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12372a" />
+    <meta name="description" content="Vaar Associates provides reliable truck and vehicle transport services across India." />
+    <title>Vaar Associates | Moving What Matters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header" id="header">
+      <a class="brand" href="#" aria-label="Vaar Associates home">
+        <span class="brand-mark">VA</span>
+        <span><strong>VAAR ASSOCIATES</strong><small>Transport & Logistics</small></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#services">Services</a>
+        <a href="#fleet">Our fleet</a>
+        <a href="#network">Coverage</a>
+        <a href="#about">About</a>
+        <a href="#leadership">Leadership</a>
+      </nav>
+      <div class="header-actions">
+        <button class="track-button" id="trackButton">Track shipment</button>
+        <a class="quote-button" href="#quote">Get a quote <span>→</span></a>
+        <button class="menu-button" id="menuButton" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Transport with confidence</p>
+          <h1>Moving your goods.<br /><em>Building your reach.</em></h1>
+          <p>Dependable truck and commercial vehicle transport for materials, machinery, supplies and bulk cargo—across cities and across India.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#quote">Request a quote <span>→</span></a>
+            <a class="call-link" href="#network"><small>Registered office</small><strong>Dehri, Rohtas, Bihar</strong></a>
+          </div>
+        </div>
+        <div class="hero-image" role="img" aria-label="Vaar Associates registered office and founder">
+          <div class="route-line"></div>
+          <div class="image-badge"><strong>24/7</strong><span>dispatch support</span></div>
+        </div>
+      </section>
+
+      <section class="trust-bar">
+        <div><strong>Pan-India</strong><span>road transport coverage</span></div>
+        <div><strong>Verified</strong><span>commercial vehicles</span></div>
+        <div><strong>Flexible</strong><span>full & part load</span></div>
+        <div><strong>Dedicated</strong><span>customer support</span></div>
+      </section>
+
+      <section class="quote-section" id="quote">
+        <div class="quote-heading">
+          <p class="eyebrow">Plan your shipment</p>
+          <h2>Get a fast freight quote</h2>
+          <p>Enter the basic route and load details. Our team will confirm availability and pricing.</p>
+        </div>
+        <form class="quote-form" id="quoteForm">
+          <label>Pickup location
+            <input name="pickup" required placeholder="City or PIN code" />
+          </label>
+          <span class="route-arrow">→</span>
+          <label>Destination
+            <input name="destination" required placeholder="City or PIN code" />
+          </label>
+          <label>Vehicle type
+            <select name="vehicle" required>
+              <option value="Mini Truck">Mini truck</option>
+              <option value="Light Commercial">Light commercial vehicle</option>
+              <option value="14 FT Truck">14 FT truck</option>
+              <option value="19 FT Truck">19 FT truck</option>
+              <option value="Container">Container truck</option>
+              <option value="Trailer">Trailer / heavy vehicle</option>
+            </select>
+          </label>
+          <label>Load weight
+            <div class="weight-input"><input name="weight" type="number" min="1" required placeholder="Weight" /><span>kg</span></div>
+          </label>
+          <button class="primary-button" type="submit">Calculate & enquire <span>→</span></button>
+        </form>
+      </section>
+
+      <section class="services-section" id="services">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What we move</p>
+            <h2>Transport built around your business</h2>
+          </div>
+          <p>From a few hundred kilograms to full vehicle loads, we match each shipment with the right vehicle and routing plan.</p>
+        </div>
+        <div class="service-grid">
+          <article>
+            <span class="service-number">01</span>
+            <div class="service-icon">▰</div>
+            <h3>Full truck load</h3>
+            <p>Dedicated vehicle transport for bulk goods, machinery and large consignments.</p>
+            <a href="#quote">Book a truck →</a>
+          </article>
+          <article>
+            <span class="service-number">02</span>
+            <div class="service-icon">▦</div>
+            <h3>Part load transport</h3>
+            <p>Flexible shared loading options for smaller consignments and regular movements.</p>
+            <a href="#quote">Get a part-load quote →</a>
+          </article>
+          <article>
+            <span class="service-number">03</span>
+            <div class="service-icon">◇</div>
+            <h3>Industrial materials</h3>
+            <p>Transport planning for raw materials, packaging, steel, building and factory goods.</p>
+            <a href="#quote">Plan a shipment →</a>
+          </article>
+          <article>
+            <span class="service-number">04</span>
+            <div class="service-icon">◎</div>
+            <h3>Point-to-point delivery</h3>
+            <p>Direct and multi-stop delivery for businesses that need dependable local movement.</p>
+            <a href="#quote">Request pickup →</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="fleet-section" id="fleet">
+        <div class="fleet-heading">
+          <p class="eyebrow">Our fleet</p>
+          <h2>The right vehicle for every load</h2>
+        </div>
+        <div class="fleet-tabs" id="fleetTabs">
+          <button class="active" data-fleet="all">All vehicles</button>
+          <button data-fleet="small">Small loads</button>
+          <button data-fleet="medium">Medium loads</button>
+          <button data-fleet="heavy">Heavy loads</button>
+        </div>
+        <div class="fleet-grid" id="fleetGrid"></div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="about-image">
+          <div class="about-stat"><strong>Reliable</strong><span>at every mile</span></div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">About Vaar Associates</p>
+          <h2>Built on commitment. Driven by service.</h2>
+          <p>Vaar Associates, a proprietorship of Amrendra Kumar Singh, provides dependable road transportation with clear communication and practical routing.</p>
+          <div class="about-features">
+            <div><strong>Clear</strong><span>pricing and updates</span></div>
+            <div><strong>Practical</strong><span>route planning</span></div>
+            <div><strong>Responsive</strong><span>support team</span></div>
+          </div>
+          <div class="registered-details">
+            <p><small>Legal name</small><strong>Amrendra Kumar Singh</strong></p>
+            <p><small>Business type</small><strong>Proprietorship</strong></p>
+            <p><small>GSTIN</small><strong>10HILPS4982K1ZL</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="leadership-section" id="leadership">
+        <div class="leader-photo">
+          <img src="assets/vaar-office-founder.jpeg" alt="Amrendra Kumar Singh, Founder and Proprietor of Vaar Associates" />
+        </div>
+        <div class="leader-copy">
+          <p class="eyebrow">Leadership</p>
+          <h2>Amrendra Kumar Singh</h2>
+          <h3>Founder & Proprietor</h3>
+          <p>Leading Vaar Associates with a commitment to dependable road transport, clear customer communication and practical logistics solutions for businesses across Bihar and nearby states.</p>
+          <div class="leader-details">
+            <p><small>Trade name</small><strong>Vaar Associates</strong></p>
+            <p><small>GSTIN</small><strong>10HILPS4982K1ZL</strong></p>
+            <p><small>Mobile</small><strong><a href="tel:+916204246233">+91 62024 67233</a></strong></p>
+            <p><small>Email</small><strong><a href="mailto:vaarassociatesdrs@gmail.com">vaarassociatesdrs@gmail.com</a></strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="network-section" id="network">
+        <div>
+          <p class="eyebrow">Coverage</p>
+          <h2>Connected movement,<br />wherever business takes you.</h2>
+        </div>
+        <div class="city-list">
+          <span>Dehri</span><span>Patna</span><span>Gaya</span><span>Rohtas</span>
+          <span>Aurangabad</span><span>Varanasi</span><span>Ranchi</span><span>Lucknow</span>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div>
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Let’s move your next shipment.</h2>
+        </div>
+        <a class="primary-button light" href="#quote">Get a quote <span>→</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-main">
+        <div>
+          <a class="brand brand-footer" href="#"><span class="brand-mark">VA</span><span><strong>VAAR ASSOCIATES</strong><small>Transport & Logistics</small></span></a>
+          <p>Dependable road transport solutions for goods, materials and commercial cargo.</p>
+        </div>
+        <div><h3>Company</h3><a href="#about">About us</a><a href="#services">Services</a><a href="#fleet">Fleet</a></div>
+        <div><h3>Services</h3><a href="#quote">Full truck load</a><a href="#quote">Part load</a><a href="#quote">Point-to-point</a></div>
+        <div><h3>Registered office</h3><p>Khata No. 202, Sakhara,<br />Khairhan, near Shiv Mandir,<br />Dalmia Nagar, Dehri,<br />Rohtas, Bihar - 821305</p><a href="tel:+916204246233">+91 62024 67233</a><a href="mailto:vaarassociatesdrs@gmail.com">vaarassociatesdrs@gmail.com</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Vaar Associates · GSTIN 10HILPS4982K1ZL</span><span>Registered: 31 March 2026 · Proprietorship</span></div>
+    </footer>
+
+    <dialog class="modal" id="quoteModal">
+      <button class="modal-close" id="closeQuote" aria-label="Close">×</button>
+      <div class="quote-result">
+        <p class="eyebrow">Shipment request ready</p>
+        <h2>We’re ready to plan your route.</h2>
+        <div class="result-route">
+          <div><small>Pickup</small><strong id="resultPickup"></strong></div>
+          <span>→</span>
+          <div><small>Destination</small><strong id="resultDestination"></strong></div>
+        </div>
+        <div class="result-details">
+          <div><small>Vehicle</small><strong id="resultVehicle"></strong></div>
+          <div><small>Load</small><strong id="resultWeight"></strong></div>
+        </div>
+        <p class="estimate" id="estimateText"></p>
+        <form id="leadForm">
+          <label>Full name<input name="name" required /></label>
+          <label>Phone number<input name="phone" required pattern="[0-9]{10}" /></label>
+          <button class="primary-button" type="submit">Send request <span>→</span></button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="modal tracking-modal" id="trackingModal">
+      <button class="modal-close" id="closeTracking" aria-label="Close">×</button>
+      <div class="tracking-content">
+        <p class="eyebrow">Shipment tracking</p>
+        <h2>Where is my shipment?</h2>
+        <form id="trackingForm">
+          <input name="trackingId" required placeholder="Enter tracking / booking ID" />
+          <button class="primary-button" type="submit">Track</button>
+        </form>
+        <div class="tracking-result" id="trackingResult"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
